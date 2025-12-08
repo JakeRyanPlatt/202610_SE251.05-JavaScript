@@ -8,18 +8,63 @@
     <link rel="stylesheet" href="main.css">
 </head>
 <body>
-    <canvas id="pong" width="800" height="800"></canvas>
-    <section id="scoreboard"class="shown">
-        <h1>Scoreboard</h1>
-        <div>
-            <label>Player 1</label>
-            <p>0</p>
-        </div>
-        <div>
-            <label>Player 2</label>
-            <p>0</p>
-        </div>
-    </section>
+    <div class="game-area">
+        <section id="options" class="hidden">
+            <h2>Click Me for Color Options</h2>
+            <div class="sides">
+                <h3>Player 1 Pad Color</h3>
+                <label>Color</label>
+                <input class="fill" type="color">
+                <div class="output"></div>
+            </div>
+            
+            <div class="sides">
+                <h3>Player 2 Pad Color</h3>
+                <label>Color</label>
+                <input class="fill" type="color">
+                <div class="output"></div>
+            </div>
+           
+            <div class="controls">
+                <h3>Player 1 Controls</h3>
+                <div class="control-group">
+                    <label>Up</label>
+                    <input class="u" type="text" placeholder="Press a key...">
+                    <div class="output"></div>
+                </div>
+                <div class="control-group">
+                    <label>Down</label>
+                    <input class="d" type="text" placeholder="Press a key...">
+                    <div class="output"></div>
+                </div>
+            </div>
+            <div class="controls">
+                <h3>Player 2 Controls</h3>
+                <div class="control-group">
+                    <label>Up</label>
+                    <input class="u" type="text" placeholder="Press a key...">
+                    <div class="output"></div>
+                </div>
+                <div class="control-group">
+                    <label>Down</label>
+                    <input class="d" type="text" placeholder="Press a key...">
+                    <div class="output"></div>
+                </div>
+            </div>
+        </section>
+        <canvas id="pong" width="600" height="600"></canvas>
+        <section id="scoreboard" class="shown">
+            <h1>Scoreboard</h1>
+            <div>
+                <label>Player 1</label>
+                <p>0</p>
+            </div>
+            <div>
+                <label>Player 2</label>
+                <p>0</p>
+            </div>
+        </section>
+    </div>
     <section id="options" class="hidden">
         <h2>Click Me for Color Options</h2>
         <div class="sides">

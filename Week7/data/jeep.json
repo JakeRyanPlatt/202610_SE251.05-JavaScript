@@ -18,5 +18,10 @@
     "make": "Ford",
     "model": "Focus",
     "year": "2008"
+  },
+  {
+    "make": "Chevy ",
+    "model": "Blazer",
+    "year": "1978"
   }
 ]

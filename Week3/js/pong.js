@@ -21,6 +21,101 @@ player = [
 
 init();
 
+// ===== Mouse / Touch drag controls for paddles =====
+// Allows clicking/touching a paddle and dragging it vertically inside the canvas
+let isDragging = false;
+let dragIndex = null;
+let offsetY = 0; // mouse/touch offset relative to paddle center
+
+function getCanvasPosFromClient(clientX, clientY) {
+    const rect = c.getBoundingClientRect();
+    return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+    };
+}
+
+function onMouseMove(e) {
+    if (!isDragging || dragIndex === null) return;
+    const pos = getCanvasPosFromClient(e.clientX, e.clientY);
+    const newY = pos.y - offsetY;
+    const p = pad[dragIndex];
+    // constrain inside canvas
+    p.y = Math.max(p.h/2, Math.min(c.height - p.h/2, newY));
+    p.vy = 0; // stop velocity while dragging
+}
+
+// Start dragging when clicking a paddle area
+c.addEventListener('mousedown', function(e) {
+    const pos = getCanvasPosFromClient(e.clientX, e.clientY);
+    for (let i = 0; i < pad.length; i++) {
+        const p = pad[i];
+        if (!p) continue;
+        const halfW = (p.w || 20) / 2;
+        const halfH = (p.h || 100) / 2;
+        // clickable region is around the paddle rectangle
+        if (pos.x >= p.x - halfW * 1.5 && pos.x <= p.x + halfW * 1.5 && pos.y >= p.y - halfH && pos.y <= p.y + halfH) {
+            isDragging = true;
+            dragIndex = i;
+            offsetY = pos.y - p.y;
+            window.addEventListener('mousemove', onMouseMove);
+            e.preventDefault();
+            break;
+        }
+    }
+}, true);
+
+// Stop dragging
+window.addEventListener('mouseup', function() {
+    if (isDragging) {
+        isDragging = false;
+        dragIndex = null;
+        window.removeEventListener('mousemove', onMouseMove);
+    }
+}, true);
+
+// Touch support
+function onTouchMove(e) {
+    if (!isDragging || dragIndex === null) return;
+    const touch = e.touches[0];
+    if (!touch) return;
+    const pos = getCanvasPosFromClient(touch.clientX, touch.clientY);
+    const newY = pos.y - offsetY;
+    const p = pad[dragIndex];
+    p.y = Math.max(p.h/2, Math.min(c.height - p.h/2, newY));
+    p.vy = 0;
+    e.preventDefault();
+}
+
+c.addEventListener('touchstart', function(e) {
+    const touch = e.touches[0];
+    if (!touch) return;
+    const pos = getCanvasPosFromClient(touch.clientX, touch.clientY);
+    for (let i = 0; i < pad.length; i++) {
+        const p = pad[i];
+        if (!p) continue;
+        const halfW = (p.w || 20) / 2;
+        const halfH = (p.h || 100) / 2;
+        if (pos.x >= p.x - halfW * 1.5 && pos.x <= p.x + halfW * 1.5 && pos.y >= p.y - halfH && pos.y <= p.y + halfH) {
+            isDragging = true;
+            dragIndex = i;
+            offsetY = pos.y - p.y;
+            window.addEventListener('touchmove', onTouchMove, {passive: false});
+            e.preventDefault();
+            break;
+        }
+    }
+}, {passive: false});
+
+window.addEventListener('touchend', function() {
+    if (isDragging) {
+        isDragging = false;
+        dragIndex = null;
+        window.removeEventListener('touchmove', onTouchMove);
+    }
+}, true);
+
+
 //Main Game Loop
 function main()
 {
