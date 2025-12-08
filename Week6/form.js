@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const validationRules = {
                 'required': () => value.trim() !== '' && nameRegex.test(value),
                 'email': () => value.trim() !== '' && emailRegex.test(value),
-                'emailConfirm': () => value === emailInput.value && value.trim() !== '',
+                'emailConfirm': () => value.trim() !== '' && value === emailInput.value,
                 'phone': () => value.trim() !== '' && phoneRegex.test(value)
             };
         // Run the correct validation function
@@ -116,7 +116,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const userInfo = {
                 name: `${firstNameInput.value} ${lastNameInput.value}`,
                 email: emailInput.value,
-                number: phoneInput.value
+                number: phoneInput.value,
+                emailConfirm: emailConfirmInput.value,
+                phone: phoneInput.value
             };
 
             // Hide the form, show confirmation\
