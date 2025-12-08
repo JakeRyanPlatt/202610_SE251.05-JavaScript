@@ -51,6 +51,18 @@ app.post('/jeep', async (req, res) => {
 });
 
 app.post('/delete', async (req, res) => { 
+<<<<<<< HEAD
+  //add the delete functionality here.
+  //read in the jeep.json file
+  //splice out the correct index from the array
+  //write the file again
+});
+
+//Start up the server on port 3000.
+var port = process.env.PORT || 80
+app.listen(port, ()=>{
+    console.log("Server Running at Localhost:80")
+=======
   try {
     const body = req.body || {};
     console.log('DELETE request body:', body);
@@ -83,4 +95,5 @@ app.post('/delete', async (req, res) => {
 var port = process.env.PORT || 3000
 app.listen(port, ()=>{
     console.log("Server Running at Localhost:3000")
+>>>>>>> 3f3eb2ceacdf4ed5fae31a93be73321e40f2e3a9
 })
